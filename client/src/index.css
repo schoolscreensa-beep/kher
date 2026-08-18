@@ -474,3 +474,13 @@ em { font-style: normal; color: var(--kher-gold); }
 @media (max-width:900px) { .site-footer { grid-template-columns:1fr; gap:30px; } .footer-groups { gap:22px; } .site-footer .footer-legal { grid-column:auto; flex-wrap:wrap; } }
 @media (max-width:560px) { .footer-groups { grid-template-columns:1fr 1fr; gap:28px 18px; } .footer-group:last-child { grid-column:1 / -1; } .site-footer .footer-legal { display:flex; flex-direction:column; align-items:flex-start; gap:10px; } .floating-whatsapp { width:54px; height:54px; min-width:54px; inset-inline-start:14px; bottom:14px; } }
 [dir="ltr"] .site-footer .footer-legal { text-align:left; }
+
+/* Text-only correction: keep the Arabic copy unchanged and force clear white text on green surfaces. */
+.reference-benefit h3,
+.reference-benefit p,
+.reference-why-head h2,
+.reference-why-grid .value-number,
+.reference-why-grid h3,
+.reference-why-grid p { color:#fff !important; }
+.reference-benefit .reference-icon,
+.reference-why-grid .value-icon { color:#fff !important; }
