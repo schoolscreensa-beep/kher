@@ -292,3 +292,29 @@ em { font-style: normal; color: var(--kher-gold); }
 .not-found h1 { max-width:650px; font-size:clamp(32px,5vw,66px); line-height:1.2; margin:28px 0; }
 @media (max-width:800px) { .product-grid, .news-grid, .detail-hero, .detail-info, .careers-content, .job-detail-grid { grid-template-columns:1fr; } .product-image { height:260px; } .detail-image { min-height:390px; } .detail-copy { min-height:450px; padding:60px 20px; } .detail-info { gap:42px; } .featured-article img { height:250px; } .news-strip { grid-template-columns:1fr auto; } .news-strip-image { height:210px; } .article-hero { padding:60px 20px 0; } .article-hero img { margin-top:40px; border-radius:2px 28px 0 0; } .careers-content { gap:55px; } .job-detail-grid { gap:42px; margin-top:50px; } }
 @media (max-width:480px) { .catalog-intro h1 { font-size:64px; } .product-grid { padding-inline:20px; } .product-card-copy h2 { font-size:25px; } .news-strip { display:block; } .news-strip .text-link { display:inline-flex; margin-top:20px; } .news-strip-image { margin-top:28px; } .detail-cta { padding:60px 20px; } }
+
+/* KHER content completion layer — long-form editorial sections and legal templates. */
+.content-intro { max-width:760px; margin-bottom:55px; }
+.content-intro h2 { font-size:clamp(34px,5vw,68px); line-height:1.18; color:var(--kher-green-800); margin:22px 0; }
+.content-intro p, .content-longform p { color:var(--kher-stone-700); line-height:1.95; font-size:17px; }
+.content-rule { margin-top:25px; width:55px; height:1px; background:var(--kher-gold-soft); }
+.content-longform { max-width:850px; margin-top:70px; padding-top:45px; border-top:1px solid var(--kher-stone); }
+.content-longform h3 { color:var(--kher-green-800); font-size:32px; margin-bottom:15px; }
+.detail-long-copy { color:var(--kher-stone-700); line-height:1.9; font-size:17px; max-width:560px; }
+.related-products { background:var(--kher-sand-100); }
+.article-row p { color:var(--kher-stone-700); margin:7px 0 0; line-height:1.6; }
+.article-body blockquote { margin:55px 0; border-inline-start:3px solid var(--kher-gold-soft); padding:12px 28px; font-size:clamp(25px,4vw,44px); line-height:1.3; color:var(--kher-green-800); }
+.article-inline-image { margin:55px 0; border-radius:2px 42px 2px 2px; overflow:hidden; }
+.article-inline-image img { width:100%; display:block; max-height:480px; object-fit:cover; }
+.job-meta { display:flex; flex-wrap:wrap; gap:12px; margin-top:35px; }
+.job-meta span { border:1px solid var(--kher-stone); border-radius:999px; padding:10px 15px; color:var(--kher-stone-700); font-size:13px; }
+.job-detail-grid textarea { border:1px solid var(--kher-stone); background:transparent; padding:15px; border-radius:10px; font:inherit; resize:vertical; }
+.legal-page { background:var(--kher-sand); min-height:720px; color:var(--kher-green-800); }
+.legal-page h1 { font-size:clamp(50px,8vw,110px); letter-spacing:-.06em; margin:25px 0; }
+.legal-intro { max-width:700px; color:var(--kher-stone-700); line-height:1.9; font-size:18px; }
+.legal-sections { max-width:900px; margin-top:70px; border-top:1px solid var(--kher-stone); }
+.legal-sections article { display:flex; gap:28px; padding:28px 0; border-bottom:1px solid var(--kher-stone); }
+.legal-sections article > span { color:var(--kher-gold-soft); }
+.legal-sections h2 { margin:0 0 8px; font-size:25px; }
+.legal-sections p { margin:0; color:var(--kher-stone-700); line-height:1.8; }
+@media (max-width:800px) { .content-longform { margin-top:45px; } .article-body blockquote { padding-inline:18px; } .job-meta { gap:8px; } .job-meta span { font-size:12px; } }

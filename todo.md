@@ -29,3 +29,15 @@
 - [x] تدقيق الترجمة الكاملة للواجهة والـmetadata وalt text وlabels.
 - [x] تنفيذ QA للروابط، الصور، RTL/LTR، Desktop/Tablet/Mobile، console وoverflow.
 - [ ] حفظ checkpoint وتسليم التقرير بالعربية.
+
+## KHER Content Completion & Frontend Finalization
+
+- [x] استكمال قراءة الملف وتحديد كل المتطلبات النهائية.
+- [x] إنشاء طبقة محتوى عربي/إنجليزي مركزية غير ادعائية.
+- [x] توسيع الكتالوج إلى 8–12 منتجًا مع تفاصيل ومنتجات ذات صلة.
+- [x] كتابة 6 مقالات تجريبية كاملة مع صفحات Article Detail.
+- [x] توسيع About وQuality وSource وSustainability وPresence بمحتوى خاص لكل صفحة.
+- [x] توسيع Careers إلى 5 وظائف تجريبية وصفحات Job Detail.
+- [x] إكمال Contact وLegal مع حالات UI واضحة.
+- [x] مراجعة كل النصوص المرئية لإزالة Demo/Placeholder/Coming soon والصياغات الفارغة.
+- [x] تنفيذ QA ثنائي اللغة والاستجابة وحفظ checkpoint وتسليم التقرير.
