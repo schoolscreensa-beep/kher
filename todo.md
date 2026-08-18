@@ -41,3 +41,22 @@
 - [x] إكمال Contact وLegal مع حالات UI واضحة.
 - [x] مراجعة كل النصوص المرئية لإزالة Demo/Placeholder/Coming soon والصياغات الفارغة.
 - [x] تنفيذ QA ثنائي اللغة والاستجابة وحفظ checkpoint وتسليم التقرير.
+
+## KHER Content & Image Audit — No Changes
+
+- [ ] حصر المنتجات والكتالوج الحالي كما هو.
+- [ ] حصر صور الموقع ومصادرها واستخداماتها.
+- [ ] التحقق من وجود أو غياب محتوى الأعلاف.
+- [ ] فصل الحقائق المؤكدة عن الافتراضات والمواد المولدة.
+- [ ] حصر محتوى الصفحات والأخبار والوظائف.
+- [ ] إعداد Audit Report وتسليمه دون تعديل الموقع.
+
+## KHER Product Architecture Correction & Feed Frontend
+
+- [x] تصميم نموذج بيانات يدعم `type: food | feed` مع labels مؤقتة قابلة للاستبدال.
+- [x] توليد صور أعلاف أصلية بلا شعارات أو عبوات أو ادعاءات.
+- [x] إعادة تنظيم Products إلى Poultry & Food وPoultry Feed.
+- [x] إنشاء Feed Landing وتجربة Feed Categories وFeed Solutions وQuality/Nutrition وProduction/Care وWhy Feed Matters وRelated Products.
+- [x] إنشاء Feed Product Detail يدعم الصورة والقصة والاستخدام والخصائص العامة والاستفسار.
+- [x] إظهار الأعلاف بوضوح في Navigation وHome وAbout وQuality دون ادعاء تكامل رأسي.
+- [x] تنفيذ QA ثنائي اللغة على المقاسات المطلوبة وحفظ checkpoint وتسليم التقرير.
