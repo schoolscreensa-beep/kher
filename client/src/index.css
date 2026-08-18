@@ -428,3 +428,16 @@ em { font-style: normal; color: var(--kher-gold); }
 .floating-whatsapp { position:fixed; z-index:30; inset-inline-start:22px; bottom:22px; display:inline-flex; align-items:center; justify-content:center; min-width:92px; padding:12px 16px; border-radius:999px; background:var(--kher-gold-soft); color:var(--kher-green-800); box-shadow:0 10px 24px rgba(33,63,40,.18); font-size:13px; font-weight:600; transition:transform .2s var(--ease-out), box-shadow .2s var(--ease-out); }
 .floating-whatsapp:hover { color:var(--kher-green-800); transform:translateY(-3px); box-shadow:0 14px 28px rgba(33,63,40,.24); }
 @media (max-width:700px) { .contact-direct-grid { grid-template-columns:1fr; } .product-card-actions { align-items:flex-start; flex-direction:column; } .floating-whatsapp { inset-inline-start:14px; bottom:14px; } }
+
+/* Contact functional refinement — preserve the existing visual system while keeping links clear and responsive. */
+.contact-panel { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+.contact-panel > div, .contact-panel form { min-width:0; width:100%; }
+.contact-panel input, .contact-panel textarea { width:100%; max-width:100%; min-width:0; }
+.contact-panel label { min-width:0; }
+.contact-whatsapp-button { display:inline-flex; align-items:center; gap:10px; margin-top:28px; padding:14px 18px; border-radius:12px; background:var(--kher-green-800); color:#fff; border:1px solid var(--kher-green-800); transition:transform .18s ease, background .18s ease; }
+.contact-whatsapp-button:hover { background:var(--kher-green-700); color:#fff; transform:translateY(-2px); }
+.contact-panel form .button { display:inline-flex; align-items:center; justify-content:center; gap:10px; width:max-content; max-width:100%; cursor:pointer; }
+.floating-whatsapp { gap:8px; white-space:nowrap; max-width:calc(100vw - 28px); }
+.floating-whatsapp svg, .contact-whatsapp-button svg { flex:0 0 auto; }
+@media (max-width:800px) { .contact-panel > div, .contact-panel form { width:100%; max-width:100%; } .contact-panel form .button { width:100%; } }
+@media (max-width:640px) { .contact-whatsapp-button { width:100%; justify-content:center; } }

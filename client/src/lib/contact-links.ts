@@ -37,3 +37,9 @@ export function getMailtoUrl(context: ContactContext = "general", name = "", lan
 }
 
 export function getPhoneUrl() { return `tel:${KHER_CONTACT.phone}`; }
+
+export function getFormMailtoUrl({ name, email, message, lang }: { name: string; email: string; message: string; lang: ContactLang }) {
+  const subject = lang === "ar" ? "رسالة تواصل من موقع KHER" : "Contact message from the KHER website";
+  const body = lang === "ar" ? `الاسم: ${name}\nالبريد الإلكتروني: ${email}\nالرسالة:\n${message}` : `Name: ${name}\nEmail: ${email}\nMessage:\n${message}`;
+  return `mailto:${KHER_CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}

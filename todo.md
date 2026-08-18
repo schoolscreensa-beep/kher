@@ -89,3 +89,13 @@
 - [x] ربط Contact بالواتساب والبريد والهاتف.
 - [x] إضافة زر WhatsApp عام دون تغيير التصميم.
 - [x] اختبار الروابط ثنائي اللغة وعلى الهاتف وحفظ checkpoint.
+
+## Contact Functional Fix & Overflow QA
+
+- [x] تحديد بنية Contact ومصدر الـhorizontal overflow.
+- [x] تحويل نموذج Contact إلى mailto ديناميكي ببيانات Name وEmail وMessage.
+- [x] إزالة بطاقات التواصل الثلاثة من Contact.
+- [x] إضافة زر WhatsApp واضح بأيقونة مناسبة ورسالة عامة مخصصة.
+- [x] تحسين زر WhatsApp العائم دون تغيير الهوية.
+- [x] اختبار العربية والإنجليزية على Desktop وMobile والتحقق من غياب overflow.
+- [ ] حفظ checkpoint وتسليم التقرير المختصر.
