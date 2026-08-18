@@ -1,42 +1,76 @@
+/* KHER Visual Direction — Corporate Premium food brand, bilingual RTL/LTR, reusable site system. */
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, ArrowUpLeft, Check, ChevronLeft, ChevronRight, Globe2, Leaf, Menu, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Link, Route, Switch, useLocation } from "wouter";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
-import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
+import ErrorBoundary from "./components/ErrorBoundary";
 
+const assets = {
+  logo: "/manus-storage/kher-official-lockup_9d1a01e3.png",
+  hero: "/manus-storage/kher-hero-farm-light_3467d163.jpg",
+  food: "/manus-storage/kher-food-editorial_16626696.jpg",
+  quality: "/manus-storage/kher-food-quality-editorial_afd3911c.jpg",
+  table: "/manus-storage/kher-saudifood-table_a00774d0.jpg",
+  logoWhite: "/manus-storage/kher-official-lockup-white_dbc1f739.png",
+};
 
-function Router() {
-  return (
-    <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
-  );
+type Lang = "ar" | "en";
+type Copy = Record<string, string>;
+
+const copy: Record<Lang, Copy> = {
+  ar: {
+    lang: "العربية", switch: "EN", navHome: "الرئيسية", navAbout: "من نحن", navProducts: "المنتجات", navQuality: "الجودة", navSource: "المكونات والمصدر", navPresence: "الحضور السعودي", navSustainability: "الاستدامة", navNews: "الأخبار", navContact: "تواصل معنا", menu: "القائمة", close: "إغلاق", explore: "استكشف", viewAll: "عرض الكل", contact: "تواصل مع KHER", placeholder: "المحتوى الرسمي قيد الاعتماد", noData: "ستظهر المعلومات الرسمية هنا بعد اعتمادها.", readMore: "اقرأ المزيد", back: "عودة", brandEyebrow: "غذاء سعودي · جودة موثوقة", heroTitle: "من الطبيعة تبدأ الجودة.", heroText: "حضور غذائي سعودي يضع النضارة، العناية، والوضوح في قلب التجربة.", introTitle: "حضور سعودي بمدى عالمي.", introText: "نظام رقمي هادئ لشركة غذاء ودواجن سعودية؛ تُبنى الثقة فيه على الصورة، المادة، والمعلومة الواضحة.", qualityTitle: "مكونات بصرية تعمل بهدوء.", qualityText: "جودة تُرى في التفاصيل، لا في الوعود الصاخبة.", storyTitle: "هدوء يُرى. وتفاصيل تُصدّق.", storyText: "لا تحتاج الجودة إلى ضجيج. نترك للصورة، للمادة، وللمساحة أن تبني إحساسًا ناضجًا بالثقة.", categoriesTitle: "مجالات قابلة للنمو.", categoriesText: "هيكل مرن يستقبل معلومات المنتجات والقطاعات الرسمية عند توفرها.", contactTitle: "لنصنع حضورًا يُشبه KHER.", contactText: "اترك بياناتك، وسنعود إليك بالمعلومات المعتمدة عند توفرها.", submit: "إرسال الطلب", name: "الاسم", email: "البريد الإلكتروني", message: "رسالتك", aboutTitle: "من نحن", productsTitle: "المنتجات", qualityPageTitle: "الجودة والعناية", sourceTitle: "المكونات والمصدر", sustainabilityTitle: "الاستدامة والمسؤولية", presenceTitle: "الحضور السعودي", newsTitle: "الأخبار والمحتوى", contactPageTitle: "تواصل معنا", pageIntro: "صفحة مؤسسية جاهزة لاستقبال المحتوى الرسمي المعتمد.", placeholderLabel: "مساحة محتوى مؤقتة", privacy: "الخصوصية", terms: "الشروط", copyright: "© KHER. المحتوى المؤسسي قيد الاعتماد.", visualRef: "مرجع بصري عام — لا يمثل منشأة أو منتجًا رسميًا", qualityCard: "عناية غذائية", qualityCardText: "صور قريبة، إضاءة طبيعية، وتفاصيل تعكس العناية دون ادعاء منشأة أو رقم.", nature: "طبيعي", clear: "واضح", refined: "مصقول"
+  },
+  en: {
+    lang: "English", switch: "عربي", navHome: "Home", navAbout: "About", navProducts: "Products", navQuality: "Quality", navSource: "Ingredients & Source", navPresence: "Saudi Presence", navSustainability: "Sustainability", navNews: "News", navContact: "Contact", menu: "Menu", close: "Close", explore: "Explore", viewAll: "View all", contact: "Contact KHER", readMore: "Read more", back: "Back", brandEyebrow: "Saudi food · trusted quality", heroTitle: "Quality begins with nature.", heroText: "A Saudi food presence shaped by freshness, care, and clarity.", introTitle: "A Saudi presence with global reach.", introText: "A calm digital system for a Saudi poultry and food company, where trust is built through image, material, and clear information.", qualityTitle: "Visual ingredients, quietly working.", qualityText: "Quality is seen in the details, not in loud promises.", storyTitle: "Calm you can see. Details you can trust.", storyText: "Quality does not need noise. Image, material, and space build a mature sense of confidence.", categoriesTitle: "Fields built to grow.", categoriesText: "A flexible structure ready for approved product and sector information.", contactTitle: "Let’s create a presence that feels like KHER.", contactText: "Leave your details and we will return with approved information when available.", submit: "Send request", name: "Name", email: "Email", message: "Message", aboutTitle: "About us", productsTitle: "Products", qualityPageTitle: "Quality & care", sourceTitle: "Ingredients & source", sustainabilityTitle: "Sustainability & responsibility", presenceTitle: "Saudi presence", newsTitle: "News & content", contactPageTitle: "Contact us", pageIntro: "A corporate page ready to receive approved official content.", placeholderLabel: "Placeholder content area", noData: "Approved information will appear here once available.", privacy: "Privacy", terms: "Terms", copyright: "© KHER. Corporate content pending approval.", visualRef: "General visual reference — not an official facility or product", qualityCard: "Food care", qualityCardText: "Close imagery, natural light, and details that express care without claiming a facility or number.", nature: "Natural", clear: "Clear", refined: "Refined"
+  }
+};
+
+const pageMeta: Record<string, keyof Copy> = { "/about": "aboutTitle", "/products": "productsTitle", "/quality": "qualityPageTitle", "/source": "sourceTitle", "/sustainability": "sustainabilityTitle", "/presence": "presenceTitle", "/news": "newsTitle", "/contact": "contactPageTitle" };
+
+function useLanguage() {
+  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem("kher-lang") as Lang) || "ar");
+  useEffect(() => { localStorage.setItem("kher-lang", lang); document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; }, [lang]);
+  return { lang, setLang, t: copy[lang] };
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
+function Logo({ white = false }: { white?: boolean }) { return <img className="site-logo" src={white ? assets.logoWhite : assets.logo} alt="KHER official logo" />; }
+function Eyebrow({ children }: { children: React.ReactNode }) { return <div className="eyebrow"><span className="eyebrow-line" />{children}</div>; }
+function ActionLink({ href, children, dark = false }: { href: string; children: React.ReactNode; dark?: boolean }) { return <Link className={`button ${dark ? "button-dark" : "button-primary"}`} href={href}>{children}<ArrowLeft size={17} /></Link>; }
+function TextLink({ href, children }: { href: string; children: React.ReactNode }) { return <Link className="text-link" href={href}>{children}<ArrowLeft size={15} /></Link>; }
 
-function App() {
-  return (
-    <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
-      </ThemeProvider>
-    </ErrorBoundary>
-  );
+function Header({ lang, setLang, t }: { lang: Lang; setLang: (l: Lang) => void; t: Copy }) {
+  const [open, setOpen] = useState(false);
+  const items = [["/", t.navHome], ["/about", t.navAbout], ["/products", t.navProducts], ["/quality", t.navQuality], ["/source", t.navSource], ["/presence", t.navPresence], ["/news", t.navNews]];
+  return <>
+    <header className="site-header">
+      <Link href="/" className="brand-lockup" onClick={() => setOpen(false)}><Logo /></Link>
+      <nav className="desktop-nav" aria-label="Main navigation">{items.slice(0, 5).map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}</nav>
+      <div className="header-actions"><button className="language-switch" onClick={() => setLang(lang === "ar" ? "en" : "ar")}><Globe2 size={14} /> {t.switch}</button><button className="menu-button" aria-label={t.menu} onClick={() => setOpen(!open)}>{open ? <X size={21} /> : <Menu size={21} />}</button></div>
+    </header>
+    {open && <div className="mobile-menu"><div className="mobile-menu-top"><span>{t.menu}</span><button onClick={() => setOpen(false)}><X size={18} /></button></div>{items.map(([href, label]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}<ArrowLeft size={16} /></Link>)}<button className="mobile-language" onClick={() => { setLang(lang === "ar" ? "en" : "ar"); setOpen(false); }}><Globe2 size={16} /> {t.switch}</button></div>}
+  </>;
 }
 
-export default App;
+function Footer({ t }: { t: Copy }) { return <footer className="site-footer"><div className="footer-brand"><Logo white /><p>{t.brandEyebrow}</p></div><div className="footer-links"><Link href="/about">{t.navAbout}</Link><Link href="/products">{t.navProducts}</Link><Link href="/quality">{t.navQuality}</Link><Link href="/contact">{t.navContact}</Link></div><div className="footer-legal"><Link href="/privacy">{t.privacy}</Link><Link href="/terms">{t.terms}</Link><span>{t.copyright}</span></div></footer>; }
+
+function Layout({ children, lang, setLang, t }: { children: React.ReactNode; lang: Lang; setLang: (l: Lang) => void; t: Copy }) { return <div className="site-shell"><Header lang={lang} setLang={setLang} t={t} />{children}<Footer t={t} /></div>; }
+
+function HomePage({ t }: { t: Copy }) { return <>
+  <section className="hero-section"><div className="hero-copy"><Eyebrow>{t.brandEyebrow}</Eyebrow><h1>{t.heroTitle.split(" ").slice(0, -2).join(" ")}<br /><em>{t.heroTitle.split(" ").slice(-2).join(" ")}</em></h1><p>{t.heroText}</p><div className="hero-actions"><ActionLink href="/about">{t.explore}</ActionLink><TextLink href="/quality">{t.navQuality}</TextLink></div></div><div className="hero-visual"><img src={assets.hero} alt={t.visualRef} /><div className="hero-stamp"><span>{t.nature}</span><span>{t.clear}</span><span>{t.refined}</span></div><div className="hero-caption"><span>01</span><span>Saudi food / quality</span></div></div><div className="hero-scroll"><ChevronLeft size={16} /><span>{t.explore}</span></div></section>
+  <section className="statement-section section-pad"><div className="statement-index">01 / 04</div><div className="statement-content"><Eyebrow>{t.navAbout}</Eyebrow><h2>{t.introTitle.split(" ").slice(0, 2).join(" ")}<br /><span>{t.introTitle.split(" ").slice(2).join(" ")}</span></h2></div><div className="statement-note"><p>{t.introText}</p><TextLink href="/about">{t.readMore}</TextLink></div></section>
+  <section className="story-section"><div className="story-image story-image-main"><img src={assets.food} alt={t.visualRef} /><span className="image-label">FOOD QUALITY / 02</span></div><div className="story-copy"><Eyebrow>{t.navSource}</Eyebrow><h2>{t.storyTitle.split(" ").slice(0, 2).join(" ")}<br />{t.storyTitle.split(" ").slice(2, -2).join(" ")} <em>{t.storyTitle.split(" ").slice(-2).join(" ")}</em></h2><p>{t.storyText}</p><div className="values-row"><div><Leaf size={20} /><span>{t.nature}</span></div><div><ShieldCheck size={20} /><span>{t.clear}</span></div><div><Sparkles size={20} /><span>{t.refined}</span></div></div></div></section>
+  <section className="quality-section section-pad"><div className="quality-head"><div><Eyebrow>{t.navQuality}</Eyebrow><h2>{t.qualityTitle.split(" ").slice(0, 2).join(" ")}<br /><em>{t.qualityTitle.split(" ").slice(2).join(" ")}</em></h2></div><TextLink href="/quality">{t.viewAll}</TextLink></div><div className="quality-grid"><article className="quality-card quality-card-dark"><span className="card-number">01</span><h3>KHER Green</h3><p>{t.qualityText}</p></article><article className="quality-card quality-card-image"><img src={assets.quality} alt={t.visualRef} /><span className="card-number">02</span><div><h3>{t.qualityCard}</h3><p>{t.qualityCardText}</p></div></article><article className="quality-card quality-card-light"><span className="card-number">03</span><h3>{t.clear}</h3><p>{t.noData}</p></article></div></section>
+  <section className="table-section"><div className="table-image"><img src={assets.table} alt={t.visualRef} /><div className="table-note">Saudi food / visual reference</div></div><div className="table-copy"><span className="giant-quote">“</span><p>{t.categoriesTitle}</p><ActionLink href="/products" dark>{t.navProducts}</ActionLink></div></section>
+  <section className="cta-section"><div><Eyebrow>{t.navContact}</Eyebrow><h2>{t.contactTitle.split(" ").slice(0, -2).join(" ")}<br /><em>{t.contactTitle.split(" ").slice(-2).join(" ")}</em></h2></div><Link className="circle-cta" href="/contact" aria-label={t.contact}><ArrowUpLeft size={28} /></Link></section>
+</>; }
+
+function GenericPage({ section, t }: { section: string; t: Copy }) { const title = t[pageMeta[section]] || t.navHome; const isContact = section === "/contact"; return <main className="generic-page"><section className="page-hero"><div><Eyebrow>{t.brandEyebrow}</Eyebrow><h1>{title}</h1><p>{t.pageIntro}</p></div><div className="page-hero-image"><img src={section === "/quality" ? assets.quality : section === "/source" ? assets.food : section === "/presence" ? assets.table : assets.hero} alt={t.visualRef} /></div></section>{isContact ? <ContactPanel t={t} /> : <ContentPanel section={section} t={t} />}</main>; }
+function ContentPanel({ section, t }: { section: string; t: Copy }) { const blocks = section === "/products" ? [t.navProducts, t.navQuality, t.navSource] : section === "/about" ? [t.navAbout, t.navQuality, t.navPresence] : section === "/sustainability" ? [t.navSustainability, t.navQuality, t.navSource] : [t.navQuality, t.navSource, t.navPresence]; return <section className="content-panel section-pad"><div className="content-intro"><Eyebrow>{t.placeholderLabel}</Eyebrow><h2>{t.noData}</h2></div><div className="content-blocks">{blocks.map((block, i) => <article key={block} className={i === 1 ? "content-block content-block-dark" : "content-block"}><span className="card-number">0{i + 1}</span><h3>{block}</h3><p>{t.noData}</p>{section === "/products" && <div className="empty-product"><span>{t.placeholderLabel}</span></div>}</article>)}</div></section>; }
+function ContactPanel({ t }: { t: Copy }) { return <section className="contact-panel section-pad"><div><Eyebrow>{t.navContact}</Eyebrow><h2>{t.contactText}</h2></div><form onSubmit={(e) => e.preventDefault()}><label>{t.name}<input type="text" placeholder={t.name} /></label><label>{t.email}<input type="email" placeholder={t.email} /></label><label>{t.message}<textarea placeholder={t.message} rows={5} /></label><button className="button button-primary" type="submit">{t.submit}<ArrowLeft size={17} /></button></form></section>; }
+
+function AppContent() { const { lang, setLang, t } = useLanguage(); const [location] = useLocation(); const currentTitle = location === "/" ? "KHER" : t[pageMeta[location]] || "KHER"; useEffect(() => { document.title = `${currentTitle} — KHER`; }, [currentTitle]); return <Layout lang={lang} setLang={setLang} t={t}><Switch><Route path="/" component={() => <HomePage t={t} />} />{Object.keys(pageMeta).map((path) => <Route key={path} path={path} component={() => <GenericPage section={path} t={t} />} />)}<Route path="/privacy" component={() => <GenericPage section="/about" t={{ ...t, pageIntro: t.privacy }} />} /><Route path="/terms" component={() => <GenericPage section="/about" t={{ ...t, pageIntro: t.terms }} />} /><Route component={() => <HomePage t={t} />} /></Switch></Layout>; }
+
+export default function App() { return <ErrorBoundary><ThemeProvider defaultTheme="light"><TooltipProvider><Toaster /><AppContent /></TooltipProvider></ThemeProvider></ErrorBoundary>; }

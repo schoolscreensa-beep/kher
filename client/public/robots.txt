@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://khervisdir-7ehxdjup.manus.space/sitemap.xml
