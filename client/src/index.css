@@ -441,3 +441,16 @@ em { font-style: normal; color: var(--kher-gold); }
 .floating-whatsapp svg, .contact-whatsapp-button svg { flex:0 0 auto; }
 @media (max-width:800px) { .contact-panel > div, .contact-panel form { width:100%; max-width:100%; } .contact-panel form .button { width:100%; } }
 @media (max-width:640px) { .contact-whatsapp-button { width:100%; justify-content:center; } }
+
+/* Values correction — visual hierarchy, strong contrast, and restrained agricultural iconography. */
+.reference-why-grid article { position:relative; overflow:hidden; background:rgba(255,255,255,.035); transition:background .2s var(--ease-out), transform .2s var(--ease-out); }
+.reference-why-grid article:hover { background:rgba(255,255,255,.09); transform:translateY(-4px); }
+.reference-why-grid .value-icon { width:54px; height:54px; display:grid; place-items:center; border:1px solid rgba(201,158,87,.75); border-radius:50%; color:var(--kher-gold-soft); margin-bottom:20px; }
+.reference-why-grid .value-number { display:block; color:var(--kher-gold-soft); font:600 13px/1 'IBM Plex Sans', sans-serif; letter-spacing:.12em; }
+.reference-why-grid h3 { color:var(--kher-ivory); margin:14px 0 12px; font-size:25px; }
+.reference-why-grid p { color:rgba(248,246,239,.92); line-height:1.85; font-size:14px; margin:0; max-width:250px; }
+.site-credit { display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+.site-credit a { color:var(--kher-gold-soft); text-decoration:underline; text-underline-offset:3px; font-weight:600; }
+.site-credit a:hover { color:#f0d08e; }
+@media (max-width:900px) { .reference-why-grid .value-icon { width:48px; height:48px; } .reference-why-grid h3 { margin-top:12px; } }
+@media (max-width:520px) { .reference-why-grid article { min-height:230px; } .reference-why-grid p { color:rgba(248,246,239,.95); } .site-credit { white-space:normal; } }
